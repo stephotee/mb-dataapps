@@ -1,0 +1,53 @@
+name: Average product rating
+description: Indicates the average customer review of our products
+entity_id: fKu0z-vEC1WwVv1Lu95jD
+creator_id: internal@metabase.com
+display: gauge
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - avg
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - RATING
+    source-table:
+    - Sample Database
+    - null
+    - PRODUCTS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  gauge.segments:
+  - color: '#ED6E6E'
+    label: ''
+    max: 1
+    min: 0
+  - color: '#F2A86F'
+    label: ''
+    max: 2
+    min: 1
+  - color: '#F9D45C'
+    label: ''
+    max: 3
+    min: 2
+  - color: '#A7D07C'
+    label: ''
+    max: 4
+    min: 3
+  - color: '#689636'
+    label: ''
+    max: 5
+    min: 4
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

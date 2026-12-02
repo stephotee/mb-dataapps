@@ -1,0 +1,75 @@
+name: Product category orders per age
+description: Shows a distribution of orders broken down by product category across our customers' individual age values
+entity_id: byM0vLfOiM1zBI_t1MUcO
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/BigInteger
+      - Age
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        join-alias: Products
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    joins:
+    - alias: Products
+      conditions:
+      - - =
+        - {}
+        - - field
+          - base-type: type/Integer
+          - PRODUCT_ID
+        - - field
+          - base-type: type/BigInteger
+            effective-type: type/BigInteger
+            join-alias: Products
+          - - Sample Database
+            - null
+            - PRODUCTS
+            - ID
+      stages:
+      - source-table:
+        - Sample Database
+        - null
+        - PRODUCTS
+        lib/type: mbql.stage/mbql
+      strategy: left-join
+      lib/type: mbql/join
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - Age
+  - CATEGORY
+  graph.metrics:
+  - count
+  graph.show_values: true
+  graph.x_axis.scale: linear
+  series_settings:
+    Doohickey:
+      color: '#7172AD'
+    Gadget:
+      color: '#999AC4'
+    Gizmo:
+      color: '#C7EAEA'
+    Widget:
+      color: '#227FD2'
+  stackable.stack_type: normalized
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,77 @@
+name: Product category orders per age group
+description: Shows a distribution of orders broken down by product categories across our customers' age groups
+entity_id: WMub5k6vo0zGP24qXQFNu
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/BigInteger
+        binning:
+          num-bins: 10
+          strategy: num-bins
+      - Age
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        join-alias: Products
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    filters:
+    - - between
+      - {}
+      - - field
+        - base-type: type/BigInteger
+        - Age
+      - 20
+      - 70
+    joins:
+    - alias: Products
+      conditions:
+      - - =
+        - {}
+        - - field
+          - base-type: type/Integer
+          - PRODUCT_ID
+        - - field
+          - base-type: type/BigInteger
+            effective-type: type/BigInteger
+            join-alias: Products
+          - - Sample Database
+            - null
+            - PRODUCTS
+            - ID
+      stages:
+      - source-table:
+        - Sample Database
+        - null
+        - PRODUCTS
+        lib/type: mbql.stage/mbql
+      strategy: left-join
+      lib/type: mbql/join
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - Age
+  - CATEGORY
+  graph.metrics:
+  - count
+  graph.show_values: true
+  graph.x_axis.scale: linear
+  stackable.stack_type: stacked
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

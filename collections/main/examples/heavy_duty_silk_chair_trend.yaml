@@ -1,0 +1,63 @@
+name: Heavy-Duty Silk Chair trend
+description: Compares the total number of orders placed for this product this month with the previous period
+entity_id: fdkSuB8zWEbjEq_vWMaI-
+creator_id: internal@metabase.com
+display: smartscalar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ORDERS
+          - QUANTITY
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: month
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - between
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - '2024-01-01'
+      - '2027-01-23'
+    - - =
+      - {}
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+      - 86
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,67 @@
+name: Number of subscriptions
+description: Customers that signed up for our monthly subscription
+entity_id: qQ3JGGOxVC8mrOLwxpcR6
+creator_id: internal@metabase.com
+display: area
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ANALYTIC_EVENTS
+        - BUTTON_LABEL
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: month
+      - - Sample Database
+        - null
+        - ANALYTIC_EVENTS
+        - TIMESTAMP
+    source-table:
+    - Sample Database
+    - null
+    - ANALYTIC_EVENTS
+    lib/type: mbql.stage/mbql
+  - filters:
+    - - =
+      - {}
+      - - field
+        - base-type: type/Text
+        - BUTTON_LABEL
+      - Subscribe
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - TIMESTAMP
+  graph.metrics:
+  - count
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_trendline: true
+  graph.show_values: true
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  scalar.field: count
+  series_settings:
+    Subscribe:
+      color: '#7172AD'
+      line.interpolate: linear
+      title: Subscriptions
+    count:
+      color: '#7172AD'
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

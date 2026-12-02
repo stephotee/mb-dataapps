@@ -1,0 +1,63 @@
+name: Revenue per quarter
+description: Total revenue last quarter compared to the previous
+entity_id: D4o8cCTOY-SnxoYDRVWcO
+creator_id: internal@metabase.com
+display: smartscalar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - skXR69-dlhJST5C7Rd9nR
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - in
+      - {}
+      - - field
+        - base-type: type/Text
+          effective-type: type/Text
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - CATEGORY
+      - Doohickey
+      - Gizmo
+      - Gadget
+      - Widget
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","sum"]':
+      decimals: 0
+  scalar.comparisons:
+  - id: a8d008d4-d8f1-cbc1-b0ad-f4ab30791b9e
+    type: previousPeriod
+  - id: e7fa0d15-867c-2628-dbea-9f9a41e3ca38
+    type: periodsAgo
+    value: 4
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

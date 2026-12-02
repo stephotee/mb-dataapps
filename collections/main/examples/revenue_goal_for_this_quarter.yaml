@@ -1,0 +1,42 @@
+name: Revenue goal for this quarter
+description: Compares total revenue this quarter to our goal
+entity_id: Ey2qt4I-wcg1E0846iUQS
+creator_id: internal@metabase.com
+display: progress
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - skXR69-dlhJST5C7Rd9nR
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - current
+      - quarter
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","sum"]':
+      decimals: 0
+  progress.goal: 250000
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,70 @@
+name: Orders by source per individual age
+description: Shows a distribution of orders broken down by source across our customers' individual age values
+entity_id: 8MovkFBA00WFOq2v5BzfB
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/BigInteger
+      - Age
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - USER_ID
+      - - Sample Database
+        - null
+        - PEOPLE
+        - SOURCE
+    joins:
+    - alias: Products
+      conditions:
+      - - =
+        - {}
+        - - field
+          - base-type: type/Integer
+          - PRODUCT_ID
+        - - field
+          - base-type: type/BigInteger
+            effective-type: type/BigInteger
+            join-alias: Products
+          - - Sample Database
+            - null
+            - PRODUCTS
+            - ID
+      stages:
+      - source-table:
+        - Sample Database
+        - null
+        - PRODUCTS
+        lib/type: mbql.stage/mbql
+      strategy: left-join
+      lib/type: mbql/join
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - Age
+  - SOURCE
+  graph.metrics:
+  - count
+  graph.show_values: true
+  graph.x_axis.scale: linear
+  stackable.stack_type: normalized
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

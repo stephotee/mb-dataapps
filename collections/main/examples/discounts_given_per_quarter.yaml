@@ -1,0 +1,53 @@
+name: Discounts given per quarter
+description: Total amount of discounts last quarter compared to the previous
+entity_id: IEp2LZKY_aJMpchBacdjP
+creator_id: internal@metabase.com
+display: smartscalar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - DISCOUNT
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - include-current: false
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -2
+      - quarter
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

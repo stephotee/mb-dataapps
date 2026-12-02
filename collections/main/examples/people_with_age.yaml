@@ -1,0 +1,36 @@
+name: People with age
+entity_id: c5m4bxKyi7GEa1sML-wpu
+creator_id: internal@metabase.com
+display: table
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - expressions:
+    - - datetime-diff
+      - lib/expression-name: Age
+      - - field
+        - base-type: type/Date
+          effective-type: type/Date
+        - - Sample Database
+          - null
+          - PEOPLE
+          - BIRTH_DATE
+      - - now
+        - {}
+      - year
+    source-table:
+    - Sample Database
+    - null
+    - PEOPLE
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  table.cell_column: LONGITUDE
+  table.pivot_column: SOURCE
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

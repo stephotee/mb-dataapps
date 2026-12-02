@@ -1,0 +1,1150 @@
+name: Number of Orders
+description: Canonical metric for number of orders placed
+entity_id: 8EdazRgPwfxdiltp7NCjS
+creator_id: internal@metabase.com
+display: line
+collection_id: librarylibrarymetrics
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: month
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - include-current: true
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -3
+      - year
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - CREATED_AT
+  graph.metrics:
+  - count
+card_schema: 24
+serdes/meta:
+- model: Card
+dimension_mappings:
+- dimension-id: fef15e17-a43a-3533-b767-4ab915b7d096
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/BigInteger
+    effective-type: type/BigInteger
+  - - Sample Database
+    - null
+    - ORDERS
+    - ID
+  type: table
+- dimension-id: de1ee98e-ff32-3bcf-a938-9c6a9fde7920
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  type: table
+- dimension-id: 0889afb1-99a5-346e-89ce-979d90d81e54
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  type: table
+- dimension-id: 0f4f266a-1cba-350c-a94d-990da568c5c7
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+  - - Sample Database
+    - null
+    - ORDERS
+    - SUBTOTAL
+  type: table
+- dimension-id: e169b407-7df8-3f36-b61f-0f0966ffb0dd
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+  - - Sample Database
+    - null
+    - ORDERS
+    - TAX
+  type: table
+- dimension-id: bc1c755b-6d2d-3485-bce1-aafd9335f5c5
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+  - - Sample Database
+    - null
+    - ORDERS
+    - TOTAL
+  type: table
+- dimension-id: 2a3eeb79-9bfa-328c-87b6-c2cb638bb18a
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+  - - Sample Database
+    - null
+    - ORDERS
+    - DISCOUNT
+  type: table
+- dimension-id: 06f9b0cf-cbb2-3627-b274-01d0c7566096
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/DateTime
+    effective-type: type/DateTime
+  - - Sample Database
+    - null
+    - ORDERS
+    - CREATED_AT
+  type: table
+- dimension-id: 6394ee84-2ea2-346d-8ce1-3d0fb9973684
+  table-id:
+  - Sample Database
+  - null
+  - ORDERS
+  target:
+  - field
+  - base-type: type/Integer
+    effective-type: type/Integer
+  - - Sample Database
+    - null
+    - ORDERS
+    - QUANTITY
+  type: table
+- dimension-id: bd54768b-931e-32da-a652-115e842d89e1
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/BigInteger
+    effective-type: type/BigInteger
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - ID
+  type: table
+- dimension-id: 605a54dd-67d0-3402-b539-eb3548c2a2d9
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - EAN
+  type: table
+- dimension-id: 445b9f36-c790-3a71-896f-9b0fdec5e73c
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - TITLE
+  type: table
+- dimension-id: 560c0b2c-0e1a-3c8f-bc0c-acaf956ba797
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - CATEGORY
+  type: table
+- dimension-id: c606938d-ac12-3f71-b6c1-96a98ec5f629
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - VENDOR
+  type: table
+- dimension-id: 66d29f10-5f78-3945-9974-ba751204f9ee
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - PRICE
+  type: table
+- dimension-id: 4585773c-c2b8-3d59-960a-cc30cec6c9bc
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - RATING
+  type: table
+- dimension-id: 509d2f42-8a0f-31ba-970b-879d09d33a60
+  table-id:
+  - Sample Database
+  - null
+  - PRODUCTS
+  target:
+  - field
+  - base-type: type/DateTime
+    effective-type: type/DateTime
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+  - - Sample Database
+    - null
+    - PRODUCTS
+    - CREATED_AT
+  type: table
+- dimension-id: c7ee7427-2622-3c29-be68-c86fc65653db
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/BigInteger
+    effective-type: type/BigInteger
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - ID
+  type: table
+- dimension-id: 534bda65-eeed-39ea-a6cd-5dc0e2091357
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - ADDRESS
+  type: table
+- dimension-id: 10fdf496-4323-32ff-a132-9dd409060c05
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - EMAIL
+  type: table
+- dimension-id: a4ade4dc-b435-3194-900a-a68335b887bf
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - PASSWORD
+  type: table
+- dimension-id: d4387fc8-780c-37ba-81a8-9104d0fed0a6
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - NAME
+  type: table
+- dimension-id: a0bb5fef-40d7-322a-b7dd-4cd4bf0c8fd9
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - CITY
+  type: table
+- dimension-id: 7cc38224-c9af-3bc6-932e-d8b71acc9aeb
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - LONGITUDE
+  type: table
+- dimension-id: e631a219-501f-30da-9334-443bf3d6d4c3
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - STATE
+  type: table
+- dimension-id: be0023ef-a9a8-32a3-a6bd-537c0876215f
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - SOURCE
+  type: table
+- dimension-id: 7b17b38c-36ed-35fc-8708-904ba072cbe7
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Date
+    effective-type: type/Date
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - BIRTH_DATE
+  type: table
+- dimension-id: e17ef0bc-130f-38b5-868c-82c5290ab58f
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Text
+    effective-type: type/Text
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - ZIP
+  type: table
+- dimension-id: 0a98e892-1daa-3d58-a8d2-90743d5f822c
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/Float
+    effective-type: type/Float
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - LATITUDE
+  type: table
+- dimension-id: ed76743b-f36f-3b95-b1de-926cfbd6aab6
+  table-id:
+  - Sample Database
+  - null
+  - PEOPLE
+  target:
+  - field
+  - base-type: type/DateTime
+    effective-type: type/DateTime
+    source-field:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+  - - Sample Database
+    - null
+    - PEOPLE
+    - CREATED_AT
+  type: table
+dimensions:
+- display-name: ID
+  effective-type: type/BigInteger
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: fef15e17-a43a-3533-b767-4ab915b7d096
+  name: ID
+  semantic-type: type/PK
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - ID
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: User ID
+  effective-type: type/Integer
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: de1ee98e-ff32-3bcf-a938-9c6a9fde7920
+  name: USER_ID
+  semantic-type: type/FK
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - USER_ID
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Product ID
+  effective-type: type/Integer
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: 0889afb1-99a5-346e-89ce-979d90d81e54
+  name: PRODUCT_ID
+  semantic-type: type/FK
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - PRODUCT_ID
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Subtotal
+  effective-type: type/Float
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: 0f4f266a-1cba-350c-a94d-990da568c5c7
+  name: SUBTOTAL
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - SUBTOTAL
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Tax
+  effective-type: type/Float
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: e169b407-7df8-3f36-b61f-0f0966ffb0dd
+  name: TAX
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - TAX
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Total
+  effective-type: type/Float
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: bc1c755b-6d2d-3485-bce1-aafd9335f5c5
+  name: TOTAL
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - TOTAL
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Discount
+  effective-type: type/Float
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: 2a3eeb79-9bfa-328c-87b6-c2cb638bb18a
+  name: DISCOUNT
+  semantic-type: type/Discount
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - DISCOUNT
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- default: true
+  default-temporal-unit: month
+  display-name: Created At
+  effective-type: type/DateTime
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: none
+  id: 06f9b0cf-cbb2-3627-b274-01d0c7566096
+  name: CREATED_AT
+  semantic-type: type/CreationTimestamp
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - CREATED_AT
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Quantity
+  effective-type: type/Integer
+  group:
+    display-name: Orders
+    id: 3cb5ca80-a5cd-3135-b9a2-cf19f2dd1e91
+    type: main
+  has-field-values: list
+  id: 6394ee84-2ea2-346d-8ce1-3d0fb9973684
+  name: QUANTITY
+  semantic-type: type/Quantity
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - ORDERS
+    - QUANTITY
+    type: field
+  status: status/active
+  lib/source: source/table-defaults
+- display-name: Product - ID
+  effective-type: type/BigInteger
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: none
+  id: bd54768b-931e-32da-a652-115e842d89e1
+  name: ID
+  semantic-type: type/PK
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - ID
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Ean
+  effective-type: type/Text
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: list
+  id: 605a54dd-67d0-3402-b539-eb3548c2a2d9
+  name: EAN
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - EAN
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Title
+  effective-type: type/Text
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: list
+  id: 445b9f36-c790-3a71-896f-9b0fdec5e73c
+  name: TITLE
+  semantic-type: type/Title
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - TITLE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Category
+  effective-type: type/Text
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: list
+  id: 560c0b2c-0e1a-3c8f-bc0c-acaf956ba797
+  name: CATEGORY
+  semantic-type: type/Category
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - CATEGORY
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Vendor
+  effective-type: type/Text
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: list
+  id: c606938d-ac12-3f71-b6c1-96a98ec5f629
+  name: VENDOR
+  semantic-type: type/Company
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - VENDOR
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Price
+  effective-type: type/Float
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: none
+  id: 66d29f10-5f78-3945-9974-ba751204f9ee
+  name: PRICE
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - PRICE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Rating
+  effective-type: type/Float
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: none
+  id: 4585773c-c2b8-3d59-960a-cc30cec6c9bc
+  name: RATING
+  semantic-type: type/Score
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - RATING
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: Product - Created At
+  effective-type: type/DateTime
+  group:
+    display-name: Product
+    id: cc860540-7ae5-3f97-9411-f423e8d7916c
+    type: connection
+  has-field-values: none
+  id: 509d2f42-8a0f-31ba-970b-879d09d33a60
+  name: CREATED_AT
+  semantic-type: type/CreationTimestamp
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PRODUCTS
+    - CREATED_AT
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - ID
+  effective-type: type/BigInteger
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: none
+  id: c7ee7427-2622-3c29-be68-c86fc65653db
+  name: ID
+  semantic-type: type/PK
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - ID
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Address
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: 534bda65-eeed-39ea-a6cd-5dc0e2091357
+  name: ADDRESS
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - ADDRESS
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Email
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: 10fdf496-4323-32ff-a132-9dd409060c05
+  name: EMAIL
+  semantic-type: type/Email
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - EMAIL
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Password
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: a4ade4dc-b435-3194-900a-a68335b887bf
+  name: PASSWORD
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - PASSWORD
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Name
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: d4387fc8-780c-37ba-81a8-9104d0fed0a6
+  name: NAME
+  semantic-type: type/Name
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - NAME
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - City
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: a0bb5fef-40d7-322a-b7dd-4cd4bf0c8fd9
+  name: CITY
+  semantic-type: type/City
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - CITY
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Longitude
+  effective-type: type/Float
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: none
+  id: 7cc38224-c9af-3bc6-932e-d8b71acc9aeb
+  name: LONGITUDE
+  semantic-type: type/Longitude
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - LONGITUDE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - State
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: list
+  id: e631a219-501f-30da-9334-443bf3d6d4c3
+  name: STATE
+  semantic-type: type/State
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - STATE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Source
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: list
+  id: be0023ef-a9a8-32a3-a6bd-537c0876215f
+  name: SOURCE
+  semantic-type: type/Source
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - SOURCE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Birth Date
+  effective-type: type/Date
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: none
+  id: 7b17b38c-36ed-35fc-8708-904ba072cbe7
+  name: BIRTH_DATE
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - BIRTH_DATE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Zip
+  effective-type: type/Text
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: search
+  id: e17ef0bc-130f-38b5-868c-82c5290ab58f
+  name: ZIP
+  semantic-type: type/ZipCode
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - ZIP
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Latitude
+  effective-type: type/Float
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: none
+  id: 0a98e892-1daa-3d58-a8d2-90743d5f822c
+  name: LATITUDE
+  semantic-type: type/Latitude
+  sources:
+  - binning: true
+    field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - LATITUDE
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+- display-name: User - Created At
+  effective-type: type/DateTime
+  group:
+    display-name: User
+    id: f894cb54-a838-3325-9e4e-f00db88bba86
+    type: connection
+  has-field-values: none
+  id: ed76743b-f36f-3b95-b1de-926cfbd6aab6
+  name: CREATED_AT
+  semantic-type: type/CreationTimestamp
+  sources:
+  - field-id:
+    - Sample Database
+    - null
+    - PEOPLE
+    - CREATED_AT
+    type: field
+  status: status/active
+  lib/source: source/implicitly-joinable
+type: metric

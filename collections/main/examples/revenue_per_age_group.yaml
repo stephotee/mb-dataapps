@@ -1,0 +1,45 @@
+name: Revenue per age group
+description: Shows the revenue distributed by age group
+entity_id: g7G9X1p0na--gwNCUL75j
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+        - TOTAL
+    breakout:
+    - - field
+      - base-type: type/BigInteger
+        binning:
+          num-bins: 10
+          strategy: num-bins
+      - Age
+    filters:
+    - - between
+      - {}
+      - - field
+        - base-type: type/BigInteger
+        - Age
+      - 20
+      - 70
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - Age
+  graph.metrics:
+  - sum
+  graph.show_values: true
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

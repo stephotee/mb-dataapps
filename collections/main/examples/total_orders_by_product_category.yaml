@@ -1,0 +1,76 @@
+name: Total orders by product category
+description: Breaks down the overall performance of each of the product categories
+entity_id: ShsD1PjGTlFIvzm5FM9qC
+creator_id: internal@metabase.com
+display: pie
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - 8EdazRgPwfxdiltp7NCjS
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  pie.decimal_places: 0
+  pie.percent_visibility: both
+  pie.rows:
+  - color: '#7172AD'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Doohickey
+    name: Doohickey
+    originalName: Doohickey
+  - color: '#A989C5'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Gadget
+    name: Gadget
+    originalName: Gadget
+  - color: '#C7EAEA'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Gizmo
+    name: Gizmo
+    originalName: Gizmo
+  - color: '#227FD2'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Widget
+    name: Widget
+    originalName: Widget
+  pie.show_labels: false
+  pie.sort_rows: false
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

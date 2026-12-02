@@ -1,0 +1,146 @@
+name: Order value distribution by category
+description: Order total distribution by category (median, IQR, outliers) to see which categories tend to drive bigger revenue.
+entity_id: -1mRtcrAiZoe-GjYrQFHX
+creator_id: internal@metabase.com
+display: boxplot
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - TOTAL
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    - - field
+      - base-type: type/BigInteger
+        effective-type: type/BigInteger
+      - - Sample Database
+        - null
+        - ORDERS
+        - ID
+    fields:
+    - - field
+      - base-type: type/BigInteger
+        effective-type: type/BigInteger
+      - - Sample Database
+        - null
+        - ORDERS
+        - ID
+    - - field
+      - base-type: type/Integer
+        effective-type: type/Integer
+      - - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+    - - field
+      - base-type: type/Float
+        effective-type: type/Float
+      - - Sample Database
+        - null
+        - ORDERS
+        - TOTAL
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -12
+      - month
+    - - in
+      - {}
+      - - field
+        - base-type: type/Text
+          effective-type: type/Text
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - CATEGORY
+      - Doohickey
+      - Gadget
+      - Gizmo
+      - Widget
+    - - in
+      - {}
+      - - field
+        - base-type: type/Text
+          effective-type: type/Text
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - CATEGORY
+      - Doohickey
+      - Gizmo
+      - Gadget
+      - Widget
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  boxplot.points_mode: outliers
+  boxplot.show_mean: true
+  boxplot.show_values_mode: median
+  graph.dimensions:
+  - CATEGORY
+  graph.metrics:
+  - sum
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_goal: false
+  graph.show_values: true
+  graph.x_axis.labels_enabled: false
+  graph.x_axis.scale: ordinal
+  graph.y_axis.title_text: Order value, $
+  series_settings:
+    sum:
+      color: '#7172AD'
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,8 @@
+name: Examples
+description: Some examples to get started with
+entity_id: HyB3nRtqb7pBPhFG26evI
+slug: examples
+serdes/meta:
+- model: Collection
+is_remote_synced: true
+is_sample: true

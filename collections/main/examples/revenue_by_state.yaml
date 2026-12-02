@@ -1,0 +1,37 @@
+name: Revenue by state
+description: Revenue in the US broken down by state
+entity_id: jjO5LcBp8qNILJFiYZoVt
+creator_id: internal@metabase.com
+display: map
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+        - TOTAL
+    breakout:
+    - - field
+      - base-type: type/Text
+      - STATE
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  map.colors:
+  - rgb(229, 229, 241)
+  - rgb(192, 192, 218)
+  - rgb(155, 155, 194)
+  - rgb(118, 119, 171)
+  - hsl(239, 29.5%, 39.3%)
+  map.region: us_states
+  map.type: region
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

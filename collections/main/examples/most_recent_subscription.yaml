@@ -1,0 +1,136 @@
+name: Most recent subscription
+description: The most recent subscription in our database
+entity_id: AXDOILGSNqoWoxV1NuvTt
+creator_id: internal@metabase.com
+display: object
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - fields:
+    - - field
+      - base-type: type/BigInteger
+        effective-type: type/BigInteger
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - ID
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - FIRST_NAME
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - LAST_NAME
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - PLAN
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - SOURCE
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - CREATED_AT
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - TRIAL_ENDS_AT
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - CANCELED_AT
+    - - field
+      - base-type: type/Boolean
+        effective-type: type/Boolean
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - TRIAL_CONVERTED
+    - - field
+      - base-type: type/Boolean
+        effective-type: type/Boolean
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - ACTIVE_SUBSCRIPTION
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ACCOUNTS
+          - CREATED_AT
+      - -12
+      - month
+    order-by:
+    - - desc
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ACCOUNTS
+          - CREATED_AT
+    source-table:
+    - Sample Database
+    - null
+    - ACCOUNTS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  table.columns:
+  - enabled: true
+    name: ID
+  - enabled: true
+    name: FIRST_NAME
+  - enabled: true
+    name: LAST_NAME
+  - enabled: true
+    name: PLAN
+  - enabled: false
+    name: SOURCE
+  - enabled: true
+    name: CREATED_AT
+  - enabled: true
+    name: TRIAL_ENDS_AT
+  - enabled: true
+    name: CANCELED_AT
+  - enabled: false
+    name: TRIAL_CONVERTED
+  - enabled: false
+    name: ACTIVE_SUBSCRIPTION
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

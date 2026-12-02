@@ -1,0 +1,108 @@
+name: Revenue and orders over time
+description: Cumulative revenue overlaid with number of orders placed each month
+entity_id: VFCGVYPVtLzCtt4teeoW4
+creator_id: internal@metabase.com
+display: combo
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - skXR69-dlhJST5C7Rd9nR
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ORDERS
+          - QUANTITY
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - DISCOUNT
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    filters:
+    - - time-interval
+      - include-current: true
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -2
+      - year
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings: {}
+  graph.dimensions:
+  - CREATED_AT
+  graph.label_value_formatting: compact
+  graph.label_value_frequency: fit
+  graph.metrics:
+  - sum
+  - sum_2
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_trendline: false
+  graph.show_values: true
+  graph.tooltip_columns:
+  - '["name","count"]'
+  - '["name","sum_3"]'
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  series_settings:
+    sum:
+      color: '#88BF4D'
+      line.interpolate: linear
+      line.marker_enabled: false
+      line.size: L
+      line.style: solid
+      title: Revenue
+    sum_2:
+      color: '#7172AD'
+      title: Orders
+  stackable.stack_type: stacked
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,100 @@
+name: Total order amount vs. discount given
+description: Analysis of discounts given vs. the size of the order
+entity_id: X8HNuB_i3j2uNFnsx3vQ0
+creator_id: internal@metabase.com
+display: scatter
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - TOTAL
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - DISCOUNT
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    - - field
+      - base-type: type/Integer
+        binning:
+          strategy: default
+        effective-type: type/Integer
+      - - Sample Database
+        - null
+        - ORDERS
+        - QUANTITY
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","sum_2"]':
+      decimals: 0
+  graph.dimensions:
+  - sum
+  - CATEGORY
+  graph.metrics:
+  - sum_2
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_trendline: false
+  graph.tooltip_columns:
+  - '["name","count"]'
+  graph.x_axis.title_text: Total
+  graph.y_axis.title_text: Discount
+  scatter.bubble: count
+  series_settings:
+    Doohickey:
+      color: '#7172AD'
+    Gadget:
+      color: '#999AC4'
+    Gizmo:
+      color: '#C7EAEA'
+    Widget:
+      color: '#227FD2'
+    sum_2:
+      color: '#7172AD'
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,93 @@
+name: Best selling products
+description: An ordered list of our most successful products
+entity_id: S-hEu1jZ2-822qvBQ1EiT
+creator_id: internal@metabase.com
+display: row
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - lib/uuid: 6a0c5341-7518-4e4a-b3c3-de876fa290da
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - TITLE
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    filters:
+    - - '!='
+      - {}
+      - - field
+        - base-type: type/Text
+          effective-type: type/Text
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - TITLE
+      - Incredible Aluminum Knife
+    order-by:
+    - - desc
+      - {}
+      - - aggregation
+        - {}
+        - 6a0c5341-7518-4e4a-b3c3-de876fa290da
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  - filters:
+    - - '>='
+      - {}
+      - - field
+        - base-type: type/Integer
+        - count
+      - 110
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - TITLE
+  graph.metrics:
+  - count
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_values: true
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  series_settings:
+    count:
+      color: '#999AC4'
+  stackable.stack_type: null
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

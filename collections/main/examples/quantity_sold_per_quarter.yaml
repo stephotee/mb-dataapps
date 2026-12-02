@@ -1,0 +1,55 @@
+name: Quantity sold per quarter
+description: Total sum of products sold last quarter compared to the previous
+entity_id: A5pNCrrWtf2bVka2vXVLx
+creator_id: internal@metabase.com
+display: smartscalar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ORDERS
+          - QUANTITY
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - include-current: false
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -2
+      - quarter
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  scalar.compact_primary_number: true
+  scalar.field: sum
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

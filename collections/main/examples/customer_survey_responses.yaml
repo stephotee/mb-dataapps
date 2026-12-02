@@ -1,0 +1,99 @@
+name: Customer survey responses
+description: Feedback on our products via weekly survey
+entity_id: Jxa0svP68DfXubV_wD3os
+creator_id: internal@metabase.com
+display: table
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - FEEDBACK
+          - DATE_RECEIVED
+      - -12
+      - month
+    order-by:
+    - - desc
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - FEEDBACK
+          - DATE_RECEIVED
+    source-table:
+    - Sample Database
+    - null
+    - FEEDBACK
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","DATE_RECEIVED"]':
+      date_abbreviate: true
+      date_style: dddd, MMMM D, YYYY
+      time_enabled: null
+  table.cell_column: BODY
+  table.column_formatting:
+  - color: '#F7C4C4'
+    columns:
+    - RATING
+    highlight_row: true
+    id: 2
+    operator: <
+    type: single
+    value: 3
+  - color: '#FBE499'
+    columns:
+    - RATING
+    highlight_row: true
+    id: 1
+    operator: =
+    type: single
+    value: 3
+  - color: '#A7D07C'
+    colors:
+    - '#ED6E6E'
+    - '#FFFFFF'
+    - '#84BB4C'
+    columns:
+    - RATING
+    highlight_row: true
+    id: 0
+    max_type: null
+    max_value: 100
+    min_type: null
+    min_value: 0
+    operator: '>'
+    type: single
+    value: 3
+  table.columns:
+  - enabled: true
+    name: ID
+  - enabled: true
+    name: DATE_RECEIVED
+  - enabled: false
+    name: ACCOUNT_ID
+  - enabled: true
+    name: EMAIL
+  - enabled: true
+    name: RATING
+  - enabled: false
+    name: RATING_MAPPED
+  - enabled: true
+    name: BODY
+  table.pivot_column: RATING
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,38 @@
+name: Unique customers per month
+description: Unique customer email addresses last quarter compared to the previous
+entity_id: leO-OHTwIMltfpcLLOJxj
+creator_id: internal@metabase.com
+display: smartscalar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - distinct
+      - {}
+      - - field
+        - base-type: type/Text
+        - EMAIL
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        temporal-unit: quarter
+      - CREATED_AT
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+        - CREATED_AT
+      - -2
+      - quarter
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

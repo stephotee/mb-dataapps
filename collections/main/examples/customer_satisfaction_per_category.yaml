@@ -1,0 +1,103 @@
+name: Customer satisfaction per category
+description: Shows the distribution of the product categories along the scale of customer ratings
+entity_id: OJ-I03ZsQ7IBrzr29B_8o
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/Float
+        effective-type: type/Float
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - RATING
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    filters:
+    - - '!='
+      - {}
+      - - field
+        - base-type: type/Text
+          effective-type: type/Text
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - TITLE
+      - Incredible Aluminum Knife
+    order-by:
+    - - desc
+      - {}
+      - - field
+        - base-type: type/Float
+          binning:
+            strategy: default
+          effective-type: type/Float
+          source-field:
+          - Sample Database
+          - null
+          - ORDERS
+          - PRODUCT_ID
+        - - Sample Database
+          - null
+          - PRODUCTS
+          - RATING
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - RATING
+  - CATEGORY
+  graph.label_value_formatting: compact
+  graph.metrics:
+  - count
+  graph.show_values: true
+  graph.x_axis.scale: histogram
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  series_settings:
+    Doohickey:
+      color: '#7172AD'
+    Gadget:
+      color: '#999AC4'
+    Gizmo:
+      color: '#227FD2'
+    Widget:
+      color: '#C7EAEA'
+  stackable.stack_type: stacked
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

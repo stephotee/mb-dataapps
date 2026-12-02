@@ -1,0 +1,114 @@
+name: Revenue by product category
+description: Monthly revenue broken down by products
+entity_id: -6yAP_G1UZ7xZc4E65Tvy
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - skXR69-dlhJST5C7Rd9nR
+    - - avg
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - TOTAL
+    - - max
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - TOTAL
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - DISCOUNT
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        original-temporal-unit: quarter
+        temporal-unit: month
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -4
+      - month
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - CREATED_AT
+  - CATEGORY
+  graph.label_value_formatting: compact
+  graph.metrics:
+  - sum
+  - avg
+  - max
+  - sum_2
+  graph.show_stack_values: all
+  graph.show_values: true
+  graph.tooltip_columns:
+  - '["name","sum_2"]'
+  - '["name","avg"]'
+  - '["name","max"]'
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  series_settings:
+    Doohickey:
+      color: '#7172AD'
+    Gadget:
+      color: '#A989C5'
+    Gizmo:
+      color: '#C7EAEA'
+    Widget:
+      color: '#227FD2'
+  stackable.stack_type: stacked
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

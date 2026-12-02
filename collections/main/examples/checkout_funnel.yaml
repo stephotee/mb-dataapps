@@ -1,0 +1,57 @@
+name: Checkout funnel
+description: Flow from viewing our website (empty) to checkout and subscribe
+entity_id: UUZZsw19IuPTqdhho99oc
+creator_id: internal@metabase.com
+display: funnel
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ANALYTIC_EVENTS
+        - BUTTON_LABEL
+    source-table:
+    - Sample Database
+    - null
+    - ANALYTIC_EVENTS
+    lib/type: mbql.stage/mbql
+  - filters:
+    - - not-empty
+      - {}
+      - - field
+        - base-type: type/Text
+        - BUTTON_LABEL
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  funnel.order_dimension: BUTTON_LABEL
+  funnel.rows:
+  - enabled: true
+    key: Create Item
+    name: Create Item
+  - enabled: true
+    key: Invite
+    name: Invite
+  - enabled: true
+    key: Subscribe
+    name: Subscribe
+  - enabled: true
+    key: Signup
+    name: Signup
+  - enabled: true
+    key: Checkout
+    name: Checkout
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

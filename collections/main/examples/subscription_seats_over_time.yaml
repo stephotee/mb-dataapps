@@ -1,0 +1,59 @@
+name: Subscription seats over time
+description: Number of seats in an average subscription, showing increase and decrease
+entity_id: C8V7Dszig-vuqn9TP0igc
+creator_id: internal@metabase.com
+display: waterfall
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ACCOUNTS
+          - SEATS
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        original-temporal-unit: month
+        temporal-unit: year
+      - - Sample Database
+        - null
+        - ACCOUNTS
+        - CREATED_AT
+    source-table:
+    - Sample Database
+    - null
+    - ACCOUNTS
+    lib/type: mbql.stage/mbql
+  - filters:
+    - - time-interval
+      - include-current: true
+      - - field
+        - base-type: type/DateTime
+          inherited-temporal-unit: year
+        - CREATED_AT
+      - -3
+      - year
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - CREATED_AT
+  graph.metrics:
+  - sum
+  graph.show_values: true
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,65 @@
+name: User flow diagram
+description: Sankey flow from visiting our website to taking an action
+entity_id: 9VE9Z6tAkyzO3GeQVXtin
+creator_id: internal@metabase.com
+display: sankey
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ANALYTIC_EVENTS
+        - BUTTON_LABEL
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+      - - Sample Database
+        - null
+        - ANALYTIC_EVENTS
+        - EVENT
+    source-table:
+    - Sample Database
+    - null
+    - ANALYTIC_EVENTS
+    lib/type: mbql.stage/mbql
+  - expressions:
+    - - case
+      - lib/expression-name: Step
+      - - - - is-null
+            - {}
+            - - field
+              - base-type: type/Text
+              - BUTTON_LABEL
+          - Bounced
+      - - field
+        - base-type: type/Text
+        - BUTTON_LABEL
+    filters:
+    - - '!='
+      - {}
+      - - expression
+        - base-type: type/Text
+        - Step
+      - Bounced
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  sankey.edge_color: source
+  sankey.node_align: right
+  sankey.show_edge_labels: true
+  sankey.source: EVENT
+  sankey.target: Step
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

@@ -1,0 +1,34 @@
+name: Revenue per individual age
+description: Shows a distribution of revenue per individual age values
+entity_id: T9OjH7_py-tNsyPb4O8yC
+creator_id: internal@metabase.com
+display: bar
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - sum
+      - {}
+      - - field
+        - base-type: type/Float
+        - TOTAL
+    breakout:
+    - - field
+      - base-type: type/BigInteger
+      - Age
+    source-card: _GiVL6zYmsnBb1oqLCp4u
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - Age
+  graph.metrics:
+  - sum
+  graph.show_values: true
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

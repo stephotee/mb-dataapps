@@ -1,0 +1,112 @@
+name: Product breakdown
+description: Orders for each product, grouped by product category
+entity_id: RpKYsFwHfjcckbgj4oBKK
+creator_id: internal@metabase.com
+display: pie
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - TITLE
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  - filters:
+    - - '>='
+      - {}
+      - - field
+        - base-type: type/Integer
+        - count
+      - 105
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - TITLE
+  graph.metrics:
+  - count
+  graph.series_order: null
+  graph.series_order_dimension: null
+  graph.show_values: true
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  pie.decimal_places: 2
+  pie.dimension:
+  - CATEGORY
+  - TITLE
+  - count
+  pie.percent_visibility: legend
+  pie.rows:
+  - color: '#51528D'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Doohickey
+    name: Doohickey
+    originalName: Doohickey
+  - color: '#8A5EB0'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Gadget
+    name: Gadget
+    originalName: Gadget
+  - color: '#69C8C8'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Gizmo
+    name: Gizmo
+    originalName: Gizmo
+  - color: '#227FD2'
+    defaultColor: false
+    enabled: true
+    hidden: false
+    isOther: false
+    key: Widget
+    name: Widget
+    originalName: Widget
+  pie.slice_threshold: 11
+  pie.sort_rows: false
+  series_settings:
+    count:
+      color: '#999AC4'
+  stackable.stack_type: null
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

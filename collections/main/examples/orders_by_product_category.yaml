@@ -1,0 +1,89 @@
+name: Orders by product category
+description: Compares the orders of each category quarter over quarter
+entity_id: kgAiQ87dLKJmTnOaTeVsc
+creator_id: internal@metabase.com
+display: line
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - 8EdazRgPwfxdiltp7NCjS
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        original-temporal-unit: month
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - include-current: true
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -2
+      - year
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  graph.dimensions:
+  - CREATED_AT
+  - CATEGORY
+  graph.goal_value: 500
+  graph.label_value_formatting: compact
+  graph.metrics:
+  - count
+  graph.show_goal: true
+  graph.show_trendline: false
+  graph.show_values: true
+  graph.x_axis.title_text: ''
+  graph.y_axis.title_text: ''
+  series_settings:
+    Doohickey:
+      color: '#7172AD'
+      display: area
+      line.interpolate: cardinal
+      line.size: M
+      line.style: solid
+    Gadget:
+      color: '#A989C5'
+      line.size: M
+    Gizmo:
+      color: '#C7EAEA'
+      line.size: M
+      line.style: solid
+    Widget:
+      color: '#227FD2'
+      line.size: M
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

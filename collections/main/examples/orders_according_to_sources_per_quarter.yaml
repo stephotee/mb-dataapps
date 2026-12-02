@@ -1,0 +1,96 @@
+name: Orders according to sources per quarter
+description: Orders placed per quarter broken down by source and formatted to highlight best and worst quarters
+entity_id: km2d9-ZqHrlAM79yPh13G
+creator_id: internal@metabase.com
+display: pivot
+collection_id: HyB3nRtqb7pBPhFG26evI
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - {}
+      - skXR69-dlhJST5C7Rd9nR
+    breakout:
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - USER_ID
+      - - Sample Database
+        - null
+        - PEOPLE
+        - SOURCE
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - include-current: true
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - -2
+      - year
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings:
+  column_settings:
+    '["name","CREATED_AT"]':
+      column_title: Date
+  pivot_table.column_split:
+    columns:
+    - SOURCE
+    rows:
+    - CREATED_AT
+    values:
+    - sum
+  pivot_table.column_widths:
+    leftHeaderWidths:
+    - 135
+    totalLeftHeaderWidths: 135
+    valueHeaderWidths:
+      '0': 148
+      '1': 158
+      '2': 159
+      '3': 144
+      '4': 139
+      '5': 124
+  table.column_formatting:
+  - color: '#509EE3'
+    colors:
+    - white
+    - '#A7D07C'
+    columns:
+    - sum
+    highlight_row: false
+    id: 0
+    max_type: null
+    max_value: 100
+    min_type: null
+    min_value: 0
+    operator: =
+    type: range
+    value: ''
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question
