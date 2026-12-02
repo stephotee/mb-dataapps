@@ -32,7 +32,7 @@ export default function App() {
       <Dashboard
         rootRef={dashRef}
         range={range}
-        quarters={{ points, isLoading: quarterly.isLoading, error: quarterly.error }}
+        quarters={{ points, isLoading: quarterly.isLoading || (quarterly.data == null && !quarterly.error), error: quarterly.error }}
         hiddenBar={hiddenBar}
         onDrill={onDrill}
       />

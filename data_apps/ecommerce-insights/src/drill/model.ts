@@ -203,3 +203,12 @@ export function groupBy(model: Model, lineIndices: readonly number[], key: (line
     .map(([k, lines]) => ({ key: k, lines, ...totalsOf(model, lines) }))
     .sort((a, b) => b.revenue - a.revenue);
 }
+
+/** For each point, the index of the order line it belongs to (−1 for a point no line claimed). */
+export function lineOfPoints(model: Model): Int32Array {
+  const owner = new Int32Array(model.count).fill(-1);
+  model.lines.forEach((_, index) => {
+    owner.fill(index, model.lineStart[index], model.lineStart[index] + model.lineCount[index]);
+  });
+  return owner;
+}

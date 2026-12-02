@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { point, rows } from "./fixtures";
 import { buildScene } from "./layouts";
-import { activeLines, detailModel, groupBy, largestRemainder, seedModel, totalsOf } from "./model";
+import { activeLines, detailModel, groupBy, largestRemainder, lineOfPoints, seedModel, totalsOf } from "./model";
 
 describe("largestRemainder", () => {
   it("hands out every point and stays proportional", () => {
@@ -36,6 +36,13 @@ describe("the particle model", () => {
     });
   });
 
+  it("knows which order every point belongs to", () => {
+    const owner = lineOfPoints(model);
+    expect(owner[model.lineStart[1]]).toBe(1);
+    expect(owner[model.lineStart[3] + model.lineCount[3] - 1]).toBe(3);
+    expect(Array.from(owner).every((line) => line >= 0)).toBe(true);
+  });
+
   it("buckets orders into the days and months of the quarter", () => {
     expect(model.lines.map((line) => line.month)).toEqual([0, 1, 2, 2]);
     expect(model.lines[2].day).toBe(model.quarter.days - 1);
@@ -53,7 +60,8 @@ describe("the particle model", () => {
     const rand = Float32Array.from({ length: model.count * 4 }, (_, i) => ((i * 7919) % 1000) / 1000);
     for (const lens of ["bar", "category", "product", "state", "time", "source", "orders"] as const) {
       const scene = buildScene(lens, model, [], stage, rand);
-      expect(scene.positions.length).toBe(model.count * 2);
+      expect(scene.positions.length).toBe(model.count * 3);
+      expect(scene.placed.every((p) => p === 1), lens).toBe(true);
       expect(scene.positions.every(Number.isFinite), lens).toBe(true);
       expect(scene.regions.length, lens).toBeGreaterThan(0);
     }
@@ -64,5 +72,7 @@ describe("the particle model", () => {
     const focused = buildScene("product", model, [{ dim: "category", value: "Gizmo", label: "Gizmo" }], stage, rand);
     expect(focused.regions.map((r) => r.id)).toEqual(["Plain Gizmo"]);
     expect(focused.colors[model.lineStart[0] * 4 + 3]).toBeLessThan(0.2);
+    expect(focused.placed[model.lineStart[0]]).toBe(0);
+    expect(focused.placed[model.lineStart[2]]).toBe(1);
   });
 });

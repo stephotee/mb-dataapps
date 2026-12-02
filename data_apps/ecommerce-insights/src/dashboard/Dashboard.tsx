@@ -145,7 +145,7 @@ function RevenueGoal() {
   const share = value == null ? 0 : Math.min(value / REVENUE_GOAL, 1);
   return (
     <Card title="Revenue goal for this quarter">
-      <PanelState isLoading={isLoading} error={error} isEmpty={data != null && value == null} height={120}>
+      <PanelState isLoading={isLoading || (data == null && !error)} error={error} isEmpty={value == null} height={120}>
         <div className="eci-goal" role="img" aria-label={`Revenue this quarter ${fmtInt(value ?? 0)} of a ${fmtInt(REVENUE_GOAL)} goal`}>
           <div className="eci-goal-mark" style={{ left: `${share * 100}%` }}>
             <span>{fmtInt(value ?? 0)}</span>
@@ -166,7 +166,7 @@ function OrdersThisQuarter() {
   const color = ORDER_SEGMENTS.find((segment) => (value ?? 0) <= segment.max)?.color;
   return (
     <Card className="eci-kpi">
-      <PanelState isLoading={isLoading} error={error} isEmpty={data != null && value == null} height={150}>
+      <PanelState isLoading={isLoading || (data == null && !error)} error={error} isEmpty={value == null} height={150}>
         <div className="eci-number" style={{ color }}>{fmtInt(value ?? 0)}</div>
         <div className="eci-kpi-l">Total orders this quarter</div>
       </PanelState>

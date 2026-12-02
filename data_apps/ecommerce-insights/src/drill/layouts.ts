@@ -35,8 +35,11 @@ export type Deco = {
   texts: { x: number; y: number; text: string; anchor: "start" | "middle" | "end"; strong?: boolean; gold?: boolean }[];
 };
 export type Scene = {
+  /** x, y, z per point. x and y are the layout as seen from the front; z only gives it body. */
   positions: Float32Array;
   colors: Float32Array;
+  /** 1 for the points the layout placed, 0 for the dust a focus set aside. */
+  placed: Uint8Array;
   pointSize: number;
   regions: Region[];
   labels: Label[];
@@ -76,18 +79,27 @@ export function barTarget(viz: Rect, bar: { width: number; height: number }): Re
 class Canvas {
   readonly positions: Float32Array;
   readonly colors: Float32Array;
+  readonly placed: Uint8Array;
   private readonly palette: [number, number, number][];
 
   constructor(private readonly model: Model, private readonly rand: Float32Array, stage: Stage) {
-    this.positions = new Float32Array(model.count * 2);
+    this.positions = new Float32Array(model.count * 3);
     this.colors = new Float32Array(model.count * 4);
+    this.placed = new Uint8Array(model.count);
     this.palette = model.categories.map((_, c) => rgb(categoryColor(model, c)));
-    // Until a layout claims a point it is dust: a faint star somewhere on the stage.
+    // Until a layout claims a point it is dust: a faint star somewhere around the stage.
     for (let i = 0; i < model.count; i++) {
-      this.positions[i * 2] = rand[i * 4] * stage.width;
-      this.positions[i * 2 + 1] = rand[i * 4 + 1] * stage.height;
+      this.positions[i * 3] = rand[i * 4] * stage.width;
+      this.positions[i * 3 + 1] = rand[i * 4 + 1] * stage.height;
+      this.positions[i * 3 + 2] = (this.spread(i) - 0.5) * 700;
       this.colors.set([0.62, 0.66, 0.86, 0.085], i * 4);
     }
+  }
+
+  /** A fifth random number per point, for depth, made from the four it carries. */
+  private spread(i: number): number {
+    const v = this.rand[i * 4] * 7.13 + this.rand[i * 4 + 3] * 3.71 + this.rand[i * 4 + 1] * 1.37;
+    return v - Math.floor(v);
   }
 
   /** Opacity of the points a layout places. Lower it where points must overlap, or the colors burn out to white. */
@@ -98,12 +110,15 @@ class Canvas {
     this.alpha = clamp(0.92 * (spacing / pointSize) ** 2, 0.22, 0.92);
   }
 
-  put(i: number, x: number, y: number, jitter: number, alpha = this.alpha) {
+  /** Place a point. `depth` is how thick the shape is there: the point lands somewhere within it. */
+  put(i: number, x: number, y: number, jitter: number, depth = 0) {
     const r = this.rand;
-    this.positions[i * 2] = x + (r[i * 4 + 2] - 0.5) * jitter;
-    this.positions[i * 2 + 1] = y + (r[i * 4 + 3] - 0.5) * jitter;
+    this.positions[i * 3] = x + (r[i * 4 + 2] - 0.5) * jitter;
+    this.positions[i * 3 + 1] = y + (r[i * 4 + 3] - 0.5) * jitter;
+    this.positions[i * 3 + 2] = (this.spread(i) - 0.5) * depth;
     const c = this.palette[this.model.category[i]];
-    this.colors.set([c[0], c[1], c[2], alpha], i * 4);
+    this.colors.set([c[0], c[1], c[2], this.alpha], i * 4);
+    this.placed[i] = 1;
   }
 
   /** A group's points, its lines ordered so that categories form bands. */
@@ -124,11 +139,14 @@ class Canvas {
     return out;
   }
 
+  /** A disc from the front (its area is the value) and a ball from anywhere else. */
   disc(points: readonly number[], cx: number, cy: number, c: number) {
+    const outer = c * c * points.length;
     for (let k = 0; k < points.length; k++) {
       const radius = c * Math.sqrt(k + 0.5);
       const angle = k * GOLDEN;
-      this.put(points[k], cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius, c * 0.35);
+      const thickness = 2 * Math.sqrt(Math.max(outer - radius * radius, 0));
+      this.put(points[k], cx + Math.cos(angle) * radius, cy + Math.sin(angle) * radius, c * 0.35, thickness);
     }
   }
 }
@@ -155,7 +173,7 @@ export function buildScene(lens: LensKey, model: Model, focus: readonly Focus[],
   const canvas = new Canvas(model, rand, stage);
   const lines = activeLines(model, focus);
   const scope = totalsOf(model, lines);
-  const base: Scene = { positions: canvas.positions, colors: canvas.colors, pointSize: 2, regions: [], labels: [], deco: emptyDeco() };
+  const base: Scene = { positions: canvas.positions, colors: canvas.colors, placed: canvas.placed, pointSize: 2, regions: [], labels: [], deco: emptyDeco() };
   if (scope.points === 0) {
     return base;
   }
@@ -192,7 +210,7 @@ function bar(scene: Scene, canvas: Canvas, model: Model, groups: Group[], scope:
   scene.pointSize = clamp(Math.min(sx, sy) * 0.95, 1.3, 4.2);
   canvas.settle(Math.min(sx, sy), scene.pointSize);
   points.forEach((i, k) => {
-    canvas.put(i, rect.x + ((k % cols) + 0.5) * sx, rect.y + rect.h - (Math.floor(k / cols) + 0.5) * sy, Math.min(sx, sy) * 0.6);
+    canvas.put(i, rect.x + ((k % cols) + 0.5) * sx, rect.y + rect.h - (Math.floor(k / cols) + 0.5) * sy, Math.min(sx, sy) * 0.6, rect.w);
   });
   let below = 0;
   for (const g of ordered) {
@@ -231,7 +249,7 @@ function columns(scene: Scene, canvas: Canvas, model: Model, groups: Group[], sc
   shown.forEach((g, gi) => {
     const gx = x0 + gi * (colW + gap);
     const points = canvas.pointsOf(g.lines);
-    points.forEach((i, k) => canvas.put(i, gx + ((k % cols) + 0.5) * sx, baseline - (Math.floor(k / cols) + 0.5) * spacing, spacing * 0.6));
+    points.forEach((i, k) => canvas.put(i, gx + ((k % cols) + 0.5) * sx, baseline - (Math.floor(k / cols) + 0.5) * spacing, spacing * 0.6, colW));
     const height = Math.ceil(points.length / cols) * spacing;
     const c = model.categories.indexOf(g.key);
     scene.labels.push({ id: "t" + g.key, x: gx + colW / 2, y: baseline - height - 10, align: "above", title: truncate(g.key, 16), value: fmtUSD(g.revenue), sub: fmtShare(g.revenue, scope), color: c >= 0 ? categoryColor(model, c) : undefined });
@@ -394,10 +412,11 @@ function timeline(scene: Scene, canvas: Canvas, model: Model, lines: number[], s
   const sx = inner / cols;
   scene.pointSize = clamp(spacing * 0.95, 1.2, 4);
   canvas.settle(spacing, scene.pointSize);
+  const depth = clamp(colW * 5, 18, 44);
   let best = 0;
   groups.forEach((g, day) => {
     const gx = V.x + day * colW + (colW - inner) / 2;
-    canvas.pointsOf(g.lines).forEach((i, k) => canvas.put(i, gx + ((k % cols) + 0.5) * sx, baseline - (Math.floor(k / cols) + 0.5) * spacing, spacing * 0.6));
+    canvas.pointsOf(g.lines).forEach((i, k) => canvas.put(i, gx + ((k % cols) + 0.5) * sx, baseline - (Math.floor(k / cols) + 0.5) * spacing, spacing * 0.6, depth));
     if (g.revenue > groups[best].revenue) {
       best = day;
     }

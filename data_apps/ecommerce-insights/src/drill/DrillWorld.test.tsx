@@ -61,3 +61,25 @@ it("returns to the dashboard on request", async () => {
   await waitFor(() => expect(onClosed).toHaveBeenCalled(), { timeout: 4000 });
   expect(dashboard.current.style.filter).toBe("");
 });
+
+it("zooms from the controls and says when single points can be picked", async () => {
+  open({ dataAppQueries: [mockDataAppQuery(orderLines, linesOfQuarter(point.quarter), rows)] });
+  await waitFor(() => expect(screen.getByRole("dialog")).toHaveClass("is-ready"), { timeout: 4000 });
+  await waitFor(() => expect(screen.getByRole("button", { name: "By category" })).toBeEnabled());
+  const level = screen.getByLabelText("Zoom level");
+  expect(level).toHaveTextContent("100%");
+  expect(screen.getByText("Zoom to 150% to pick single points")).toBeInTheDocument();
+  expect(screen.getByRole("button", { name: "Reset view" })).toBeDisabled();
+
+  await userEvent.click(screen.getByRole("button", { name: "Zoom in" }));
+  expect(level).toHaveTextContent("150%");
+  expect(screen.getByText("Points are clickable: each opens its order")).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Zoom out" }));
+  await userEvent.click(screen.getByRole("button", { name: "Zoom out" }));
+  expect(level).toHaveTextContent("67%");
+  expect(screen.getByText("Zoom to 150% to pick single points")).toBeInTheDocument();
+
+  await userEvent.click(screen.getByRole("button", { name: "Reset view" }));
+  await waitFor(() => expect(level).toHaveTextContent("100%"), { timeout: 3000 });
+});

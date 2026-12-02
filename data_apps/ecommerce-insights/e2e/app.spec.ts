@@ -44,6 +44,14 @@ test("a quarter opens into the drill-down, re-cuts by every lens, and returns", 
     await expect(world.getByRole("heading", { name: headline })).toBeVisible();
   }
 
+  // the view: zoom in until single points can be picked, then back to the front
+  await expect(world.getByText("Zoom to 150% to pick single points")).toBeVisible();
+  await world.getByRole("button", { name: "Zoom in" }).click();
+  await expect(world.getByLabel("Zoom level")).toHaveText("150%");
+  await expect(world.getByText("Points are clickable: each opens its order")).toBeVisible();
+  await world.getByRole("button", { name: "Reset view" }).click();
+  await expect(world.getByLabel("Zoom level")).toHaveText("100%");
+
   await world.getByRole("button", { name: "← Dashboard" }).click();
   await expect(world).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "Deeper Dive" })).toBeVisible();

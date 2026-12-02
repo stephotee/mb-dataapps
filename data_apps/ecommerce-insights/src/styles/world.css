@@ -64,9 +64,7 @@
 .eci-w-deco {
   pointer-events: none;
 }
-.eci-w-hit.is-pick {
-  cursor: pointer;
-}
+
 .eci-w-rule {
   stroke: var(--rule);
   stroke-width: 1;
@@ -248,6 +246,9 @@
   width: var(--eci-copy-w);
   transform: translateY(-50%);
   pointer-events: none;
+}
+.eci-w-copy {
+  transition: opacity 0.25s;
 }
 .eci-w-copy button {
   pointer-events: auto;
@@ -538,5 +539,188 @@
   .eci-w-labels,
   .eci-w-dot {
     animation: none;
+  }
+}
+
+/* spinning, zooming and picking */
+.eci-w-hit {
+  cursor: grab;
+  touch-action: none;
+}
+.eci-w-hit.is-pick {
+  cursor: pointer;
+}
+.eci-w-hit.is-dragging {
+  cursor: grabbing;
+}
+.eci-w-view {
+  position: absolute;
+  right: var(--eci-pad);
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  pointer-events: none;
+}
+.eci-w-view-note,
+.eci-w-view-keys {
+  margin: 0;
+  font: 500 10px/1.4 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: right;
+}
+.eci-w-view-note.is-on {
+  color: var(--gold);
+}
+.eci-w-zoom {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 8px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: rgba(14, 19, 34, 0.74);
+  pointer-events: auto;
+}
+.eci-w-zoom button {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: none;
+  color: var(--ink);
+  font: 500 15px/1 var(--f-mono);
+  cursor: pointer;
+}
+.eci-w-zoom button:hover:not(:disabled) {
+  border-color: rgba(238, 232, 220, 0.45);
+}
+.eci-w-zoom button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+.eci-w-zoom button.reset {
+  width: auto;
+  padding: 0 11px;
+  border-radius: 13px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.eci-w-zoom input[type="range"] {
+  width: 120px;
+  margin: 0;
+  accent-color: var(--gold);
+  cursor: pointer;
+}
+.eci-w-zoom output {
+  min-width: 46px;
+  font: 500 11px var(--f-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* the order behind one point */
+.eci-w-card {
+  position: absolute;
+  z-index: 6;
+  width: 290px;
+  padding: 14px 16px 12px;
+  transform: translate(18px, -50%);
+  border: 1px solid rgba(244, 198, 107, 0.5);
+  border-radius: 10px;
+  background: rgba(10, 14, 25, 0.94);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+  color: var(--ink-2);
+  font: 500 11px/1.5 var(--f-mono);
+}
+.eci-w-card.is-flip {
+  transform: translate(calc(-100% - 18px), -50%);
+}
+.eci-w-card .k {
+  display: block;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.eci-w-card b {
+  display: block;
+  margin: 4px 26px 10px 0;
+  font: 500 20px/1.15 var(--f-serif);
+  color: var(--ink);
+}
+.eci-w-card dl {
+  margin: 0;
+}
+.eci-w-card dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 4px 0;
+  border-top: 1px solid rgba(238, 232, 220, 0.09);
+}
+.eci-w-card dt {
+  flex: none;
+}
+.eci-w-card dd {
+  margin: 0;
+  color: var(--ink);
+  text-align: right;
+}
+.eci-w-card dd i {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+}
+.eci-w-card p {
+  margin: 10px 0 0;
+  color: var(--ink-3);
+  font-size: 10.5px;
+}
+.eci-w-card-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--ink-2);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.eci-w-card-x:hover {
+  color: var(--ink);
+  background: rgba(238, 232, 220, 0.08);
+}
+.eci-world.is-tall .eci-w-view {
+  top: 62px;
+  bottom: auto;
+}
+.eci-world.is-tall .eci-w-view-keys,
+.eci-world.is-tall .eci-w-view-note {
+  display: none;
+}
+@media (max-width: 1100px) {
+  .eci-w-view-keys {
+    display: none;
+  }
+  .eci-w-zoom input[type="range"] {
+    width: 80px;
   }
 }

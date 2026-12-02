@@ -1,23 +1,32 @@
 import { gsap } from "gsap";
 
+import type { View } from "./camera";
+
 /**
  * The particle field: one WebGL point per dollar. Every transition is a morph between two full sets of
  * positions and colors, interpolated in the vertex shader, and always starts from wherever the points are.
- * Positions are CSS pixels of the viewport, origin top-left.
+ * Positions are CSS pixels of the stage (origin top-left) plus a depth, z, toward the viewer.
  */
 
 const VERTEX = `
 precision highp float;
-attribute vec2 aFrom;
-attribute vec2 aTo;
+attribute vec3 aFrom;
+attribute vec3 aTo;
 attribute vec4 aColFrom;
 attribute vec4 aColTo;
 attribute float aDelay;
 attribute vec4 aRand;
+attribute float aIndex;
 uniform float uProgress, uSpread, uTime, uNoise, uBurst, uChaos, uSize, uPR, uAlpha;
 uniform vec2 uRes;
-uniform vec2 uMouse;
-uniform float uMouseR, uMouseF;
+// the camera: see camera.ts, which does this same arithmetic on the CPU
+uniform vec4 uRot;     // cos yaw, sin yaw, cos pitch, sin pitch
+uniform vec2 uPivot;
+uniform vec2 uAnchor;
+uniform float uZoom, uDist;
+// one order's points lit up: first index, how many, and how strongly
+uniform vec2 uHi;
+uniform float uHiAmt;
 varying vec4 vCol;
 float easeIO(float t) { return t < 0.5 ? 4.0 * t * t * t : 1.0 - pow(-2.0 * t + 2.0, 3.0) * 0.5; }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -30,25 +39,33 @@ void main() {
   float p = clamp((uProgress - aDelay * uSpread) / max(1.0 - uSpread, 0.0001), 0.0, 1.0);
   float e = easeIO(p);
   float bump = sin(3.14159265 * e);
-  vec2 pos = mix(aFrom, aTo, e);
-  pos += (aRand.xy * 2.0 - 1.0) * (bump * uBurst * (0.25 + aRand.w));
+  vec3 pos = mix(aFrom, aTo, e);
+  pos.xy += (aRand.xy * 2.0 - 1.0) * (bump * uBurst * (0.25 + aRand.w));
   if (uChaos > 0.001) {
-    vec2 q = pos * 0.007;
+    vec2 q = pos.xy * 0.007;
     float tt = uTime * 0.3;
-    pos += (vec2(vnoise(q + vec2(tt, 1.7 + aRand.z * 3.0)), vnoise(q + vec2(5.2 + aRand.z, tt))) - 0.5) * (uChaos * bump * 2.0);
+    pos.xy += (vec2(vnoise(q + vec2(tt, 1.7 + aRand.z * 3.0)), vnoise(q + vec2(5.2 + aRand.z, tt))) - 0.5) * (uChaos * bump * 2.0);
   }
-  pos += vec2(sin(uTime * 0.9 + aRand.x * 6.2832), sin(uTime * 0.73 + aRand.y * 6.2832)) * (uNoise * (0.4 + aRand.w));
-  if (uMouseF > 0.0001) {
-    vec2 d = pos - uMouse;
-    float dist = length(d);
-    float f = 1.0 - smoothstep(0.0, uMouseR, dist);
-    pos += (dist > 0.001 ? d / dist : vec2(0.0)) * (f * f * uMouseF);
-  }
-  vec2 clip = pos / uRes * 2.0 - 1.0;
+  pos += vec3(sin(uTime * 0.9 + aRand.x * 6.2832), sin(uTime * 0.73 + aRand.y * 6.2832), sin(uTime * 0.81 + aRand.z * 6.2832)) * (uNoise * (0.4 + aRand.w));
+
+  vec3 rel = pos - vec3(uPivot, 0.0);
+  float x1 = uRot.x * rel.x + uRot.y * rel.z;
+  float z1 = -uRot.y * rel.x + uRot.x * rel.z;
+  float y2 = uRot.z * rel.y - uRot.w * z1;
+  float z2 = uRot.w * rel.y + uRot.z * z1;
+  float persp = uDist / max(uDist - z2, 1.0);
+  vec2 screen = uAnchor + uZoom * vec2(x1, y2) * persp;
+  vec2 clip = screen / uRes * 2.0 - 1.0;
   gl_Position = vec4(clip.x, -clip.y, 0.0, 1.0);
+
   vCol = mix(aColFrom, aColTo, e);
-  vCol.a *= uAlpha;
-  gl_PointSize = max((0.7 + 0.6 * aRand.w) * uSize * uPR, 1.0);
+  // nearer points a little brighter: the only depth cue additive light allows
+  vCol.a *= uAlpha * clamp(1.0 + z2 / 1400.0, 0.5, 1.2);
+  float lit = step(uHi.x - 0.5, aIndex) * step(aIndex, uHi.x + uHi.y - 0.5);
+  vCol.a *= mix(1.0, mix(0.4, 1.35, lit), uHiAmt);
+  vCol.rgb = mix(vCol.rgb, vec3(1.0, 0.95, 0.82), lit * uHiAmt * 0.5);
+  float size = (0.7 + 0.6 * aRand.w) * uSize * uPR * persp * pow(uZoom, 0.55);
+  gl_PointSize = max(size * (1.0 + lit * uHiAmt * 0.8), 1.0);
 }`;
 
 /* uAdd blends between ink (0: opaque dots, as the bar is drawn) and light (1: additive glow on the dark). */
@@ -66,6 +83,7 @@ void main() {
   gl_FragColor = vec4(vCol.rgb * a, a * (1.0 - uAdd));
 }`;
 
+/** Writes a layout: positions are x, y, z per point; colors are r, g, b, a. */
 export type Fill = (to: Float32Array, color: Float32Array, delay: Float32Array, count: number) => void;
 
 export type MorphOptions = {
@@ -79,7 +97,7 @@ export type MorphOptions = {
   onComplete?: () => void;
 };
 
-const UNIFORMS = ["uProgress", "uSpread", "uTime", "uNoise", "uBurst", "uChaos", "uSize", "uPR", "uAlpha", "uRes", "uMouse", "uMouseR", "uMouseF", "uAdd"] as const;
+const UNIFORMS = ["uProgress", "uSpread", "uTime", "uNoise", "uBurst", "uChaos", "uSize", "uPR", "uAlpha", "uRes", "uAdd", "uRot", "uPivot", "uAnchor", "uZoom", "uDist", "uHi", "uHiAmt"] as const;
 type UniformName = (typeof UNIFORMS)[number];
 
 function mulberry32(seed: number) {
@@ -97,13 +115,27 @@ export function prefersReducedMotion(): boolean {
   return typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+/** The random numbers every point carries: four per point, the same on every run. */
+export function makeRand(count: number): Float32Array {
+  const rand = new Float32Array(count * 4);
+  const random = mulberry32(99);
+  for (let i = 0; i < rand.length; i++) {
+    rand[i] = random();
+  }
+  return rand;
+}
+
 export class ParticleField {
   readonly capacity: number;
   count = 0;
-  /** Live values the vertex shader reads; tween them freely. */
-  /** `back` is the dark ground painted behind the points, 0 (see-through) to 1: additive light needs something to add to. */
-  readonly u = { progress: 1, spread: 0, noise: 0, burst: 0, chaos: 0, size: 2, alpha: 1, add: 0, back: 0, mouseX: -9999, mouseY: -9999, mouseR: 64, mouseF: 0 };
+  /**
+   * Live values the shaders read; tween them freely. `back` is the dark ground painted behind the points,
+   * 0 (see-through) to 1: additive light needs something to add to. `hi*` light up one run of points.
+   */
+  readonly u = { progress: 1, spread: 0, noise: 0, burst: 0, chaos: 0, size: 2, alpha: 1, add: 0, back: 0, hiStart: 0, hiCount: 0, hiAmt: 0 };
   readonly rand: Float32Array;
+  /** The camera. Null draws the stage as it is, pixel for pixel. */
+  view: View | null = null;
 
   private readonly gl: WebGLRenderingContext;
   private readonly canvas: HTMLCanvasElement;
@@ -112,7 +144,7 @@ export class ParticleField {
   private readonly colorFrom: Float32Array;
   private readonly colorTo: Float32Array;
   private readonly delay: Float32Array;
-  private readonly buffers: Record<"from" | "to" | "colorFrom" | "colorTo" | "delay" | "rand", WebGLBuffer>;
+  private readonly buffers: Record<"from" | "to" | "colorFrom" | "colorTo" | "delay", WebGLBuffer>;
   private readonly locations = {} as Record<UniformName, WebGLUniformLocation | null>;
   private readonly reducedMotion: boolean;
   private tween: gsap.core.Tween | null = null;
@@ -131,16 +163,12 @@ export class ParticleField {
     this.canvas = canvas;
     this.capacity = capacity;
     this.reducedMotion = prefersReducedMotion();
-    this.from = new Float32Array(capacity * 2);
-    this.to = new Float32Array(capacity * 2);
+    this.from = new Float32Array(capacity * 3);
+    this.to = new Float32Array(capacity * 3);
     this.colorFrom = new Float32Array(capacity * 4);
     this.colorTo = new Float32Array(capacity * 4);
     this.delay = new Float32Array(capacity);
-    this.rand = new Float32Array(capacity * 4);
-    const random = mulberry32(99);
-    for (let i = 0; i < this.rand.length; i++) {
-      this.rand[i] = random();
-    }
+    this.rand = makeRand(capacity);
 
     const program = gl.createProgram();
     const compile = (type: number, source: string) => {
@@ -181,18 +209,23 @@ export class ParticleField {
       return buffer;
     };
     this.buffers = {
-      from: attribute("aFrom", 2, this.from, gl.DYNAMIC_DRAW),
-      to: attribute("aTo", 2, this.to, gl.DYNAMIC_DRAW),
+      from: attribute("aFrom", 3, this.from, gl.DYNAMIC_DRAW),
+      to: attribute("aTo", 3, this.to, gl.DYNAMIC_DRAW),
       colorFrom: attribute("aColFrom", 4, this.colorFrom, gl.DYNAMIC_DRAW),
       colorTo: attribute("aColTo", 4, this.colorTo, gl.DYNAMIC_DRAW),
       delay: attribute("aDelay", 1, this.delay, gl.DYNAMIC_DRAW),
-      rand: attribute("aRand", 4, this.rand, gl.STATIC_DRAW),
     };
+    attribute("aRand", 4, this.rand, gl.STATIC_DRAW);
+    attribute("aIndex", 1, Float32Array.from({ length: capacity }, (_, i) => i), gl.STATIC_DRAW);
     gl.disable(gl.DEPTH_TEST);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(0, 0, 0, 0);
     this.loop = this.loop.bind(this);
+  }
+
+  /** True while points are still travelling to their layout. */
+  get moving(): boolean {
+    return this.u.progress < 1;
   }
 
   resize(width: number, height: number) {
@@ -263,17 +296,18 @@ export class ParticleField {
       let p = (progress - this.delay[i] * spread) * inv;
       p = p < 0 ? 0 : p > 1 ? 1 : p;
       const e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
-      const i2 = i * 2;
+      const i3 = i * 3;
       const i4 = i * 4;
-      let x = this.from[i2] + (this.to[i2] - this.from[i2]) * e;
-      let y = this.from[i2 + 1] + (this.to[i2 + 1] - this.from[i2 + 1]) * e;
+      let x = this.from[i3] + (this.to[i3] - this.from[i3]) * e;
+      let y = this.from[i3 + 1] + (this.to[i3 + 1] - this.from[i3 + 1]) * e;
       if (burst) {
         const k = Math.sin(Math.PI * e) * burst * (0.25 + this.rand[i4 + 3]);
         x += (this.rand[i4] * 2 - 1) * k;
         y += (this.rand[i4 + 1] * 2 - 1) * k;
       }
-      this.from[i2] = x;
-      this.from[i2 + 1] = y;
+      this.from[i3] = x;
+      this.from[i3 + 1] = y;
+      this.from[i3 + 2] += (this.to[i3 + 2] - this.from[i3 + 2]) * e;
       for (let c = 0; c < 4; c++) {
         this.colorFrom[i4 + c] += (this.colorTo[i4 + c] - this.colorFrom[i4 + c]) * e;
       }
@@ -295,7 +329,7 @@ export class ParticleField {
 
   private loop(now: number) {
     this.frame = requestAnimationFrame(this.loop);
-    const { gl, u, locations } = this;
+    const { gl, u, locations, view } = this;
     gl.clearColor((7 / 255) * u.back, (10 / 255) * u.back, (18 / 255) * u.back, u.back);
     gl.clear(gl.COLOR_BUFFER_BIT);
     if (!this.count) {
@@ -312,9 +346,13 @@ export class ParticleField {
     gl.uniform1f(locations.uAlpha, u.alpha);
     gl.uniform1f(locations.uAdd, u.add);
     gl.uniform2f(locations.uRes, this.width, this.height);
-    gl.uniform2f(locations.uMouse, u.mouseX, u.mouseY);
-    gl.uniform1f(locations.uMouseR, u.mouseR);
-    gl.uniform1f(locations.uMouseF, this.reducedMotion ? 0 : u.mouseF);
+    gl.uniform4f(locations.uRot, view?.cosYaw ?? 1, view?.sinYaw ?? 0, view?.cosPitch ?? 1, view?.sinPitch ?? 0);
+    gl.uniform2f(locations.uPivot, view?.pivotX ?? 0, view?.pivotY ?? 0);
+    gl.uniform2f(locations.uAnchor, view?.anchorX ?? 0, view?.anchorY ?? 0);
+    gl.uniform1f(locations.uZoom, view?.zoom ?? 1);
+    gl.uniform1f(locations.uDist, view?.distance ?? 2000);
+    gl.uniform2f(locations.uHi, u.hiStart, u.hiCount);
+    gl.uniform1f(locations.uHiAmt, u.hiAmt);
     gl.drawArrays(gl.POINTS, 0, this.count);
   }
 }
