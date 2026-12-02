@@ -1,0 +1,67 @@
+name: quarterlyByCategory
+entity_id: VH85qoNC45xVEInx75Hdm
+creator_id: stephen@mozaikanalytics.com
+display: table
+collection_id: GAngE8EzwGBrTqbiKyuif
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - effective-type: type/Float
+        name: revenue
+      - skXR69-dlhJST5C7Rd9nR
+    - - sum
+      - name: units
+      - - field
+        - base-type: type/Integer
+          effective-type: type/Integer
+        - - Sample Database
+          - null
+          - ORDERS
+          - QUANTITY
+    - - sum
+      - name: discount
+      - - field
+        - base-type: type/Float
+          effective-type: type/Float
+        - - Sample Database
+          - null
+          - ORDERS
+          - DISCOUNT
+    - - count
+      - name: orders
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    - - field
+      - base-type: type/Text
+        effective-type: type/Text
+        source-field:
+        - Sample Database
+        - null
+        - ORDERS
+        - PRODUCT_ID
+      - - Sample Database
+        - null
+        - PRODUCTS
+        - CATEGORY
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

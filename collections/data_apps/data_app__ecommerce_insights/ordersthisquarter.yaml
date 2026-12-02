@@ -1,0 +1,45 @@
+name: ordersThisQuarter
+entity_id: VLaBClcUbz0IXGS7jW_rb
+creator_id: stephen@mozaikanalytics.com
+display: table
+collection_id: GAngE8EzwGBrTqbiKyuif
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - count
+      - {}
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    filters:
+    - - time-interval
+      - {}
+      - - field
+        - base-type: type/DateTime
+          effective-type: type/DateTime
+        - - Sample Database
+          - null
+          - ORDERS
+          - CREATED_AT
+      - 0
+      - quarter
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question

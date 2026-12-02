@@ -1,0 +1,6 @@
+name: 'Data App: ecommerce-insights'
+entity_id: GAngE8EzwGBrTqbiKyuif
+slug: data_app__ecommerce_insights
+namespace: data-apps
+serdes/meta:
+- model: Collection

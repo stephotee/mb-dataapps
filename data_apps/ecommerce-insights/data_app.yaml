@@ -1,0 +1,10 @@
+allowed_hosts: []
+collection: GAngE8EzwGBrTqbiKyuif
+description: The E-commerce Insights overview, with a storytelling drill-down into any quarter of "Revenue and orders over time".
+entity_id: M8nOQWaF67hgp1H1f7v_Z
+name: E-commerce Insights Explorer
+path: dist/index.js
+slug: ecommerce-insights
+version: 1
+serdes/meta:
+- model: DataApp

@@ -1,0 +1,34 @@
+name: revenuePerQuarter
+entity_id: zEdMwrFyZFw0SGeRFV8vY
+creator_id: stephen@mozaikanalytics.com
+display: table
+collection_id: GAngE8EzwGBrTqbiKyuif
+parameters: []
+parameter_mappings: []
+dataset_query:
+  database: Sample Database
+  stages:
+  - aggregation:
+    - - metric
+      - effective-type: type/Float
+      - skXR69-dlhJST5C7Rd9nR
+    breakout:
+    - - field
+      - base-type: type/DateTime
+        effective-type: type/DateTime
+        temporal-unit: quarter
+      - - Sample Database
+        - null
+        - ORDERS
+        - CREATED_AT
+    source-table:
+    - Sample Database
+    - null
+    - ORDERS
+    lib/type: mbql.stage/mbql
+  lib/type: mbql/query
+visualization_settings: {}
+card_schema: 24
+serdes/meta:
+- model: Card
+type: question
