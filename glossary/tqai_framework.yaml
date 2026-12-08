@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: TalentQuill's AI fluency framework (TQAI stands for TalentQuill AI). Four dimensions (Understand AI, Work With AI, Evaluate AI, Own AI Risk), each with four sub-skills. Never call it the AI Fluency Framework, which is Anthropic's.
+entity_id: a0BwxjE2g5N174dirdXKn
+term: TQAI Framework
+serdes/meta:
+- model: Glossary

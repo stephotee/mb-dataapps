@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: A take that mixes two job archetypes. primary_archetype_share is the main archetype's share, 0.5–1.0; below 1.0 means some scenarios came from the second archetype (answers_json.secondary_archetype).
+entity_id: LZ-fxpwNtIlQP5AukWx1V
+term: Archetype blend
+serdes/meta:
+- model: Glossary

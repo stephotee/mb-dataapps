@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The kind of work someone does. Twelve of them: Strategist, Builder, Analyst, Storyteller, Closer, Designer, Operator, Cultivator, Guardian, Steward, Educator, Leader. An input, chosen before the assessment, which decides the scenarios the person sees. Column job_archetype in Job AQ results, archetype in Assessment sessions. Archetype always means the job.'
+entity_id: rlyyXGIrcc7cv7KaGGjyw
+term: Job archetype
+serdes/meta:
+- model: Glossary

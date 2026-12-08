@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The fourth of the four dimensions, across the whole lifecycle: does the person own the outcome of AI-assisted work? Scored 0–100 in own_ai_risk_score. Internal construct name: OWNERSHIP.'
+entity_id: wclIgh0RfBKDF2v6qTFYJ
+term: Own AI Risk
+serdes/meta:
+- model: Glossary

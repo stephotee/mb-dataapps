@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'A rough first read of a course, from its syllabus or listing, with 0–1 guesses per dimension (rating → scout → constructs_likely). On a different scale from calibrated dimension weights: never compare the two or present one as the other.'
+entity_id: RLtcXAxewwQ50dYk7K5Dl
+term: Scout estimate
+serdes/meta:
+- model: Glossary

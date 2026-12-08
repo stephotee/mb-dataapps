@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The overall result of a Job AQ assessment: the rounded mean of the four dimension scores, 0–100, with equal weights. Column composite_score in Job AQ results.'
+entity_id: OvgdS9VWO8Zl7tBAcdgE_
+term: Job AQ score
+serdes/meta:
+- model: Glossary

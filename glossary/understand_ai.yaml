@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The first of the four dimensions, before AI has produced anything: does the person know what to hand AI, and what it''s good and bad at? Scored 0–100 in understand_ai_score. Internal construct name: DISCERN.'
+entity_id: GSLXINfPMaFDRUUDwGCl5
+term: Understand AI
+serdes/meta:
+- model: Glossary

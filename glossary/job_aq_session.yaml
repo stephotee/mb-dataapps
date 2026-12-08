@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: One run through the Job AQ flow, identified by session_id, a UUID the browser creates. One row per session in Assessment sessions; Job AQ results, App events, and In-app feedback link to it. A session is completed when its scored result is saved.
+entity_id: DPqcrmzdAvSSX9AvIN9K0
+term: Job AQ session
+serdes/meta:
+- model: Glossary

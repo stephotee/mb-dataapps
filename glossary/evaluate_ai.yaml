@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The third of the four dimensions, after AI has produced something: can the person catch what AI got wrong before it leaves their desk? Scored 0–100 in evaluate_ai_score. Internal construct name: VERIFY.'
+entity_id: 88CH6qJadPiKxqcj5M4HH
+term: Evaluate AI
+serdes/meta:
+- model: Glossary

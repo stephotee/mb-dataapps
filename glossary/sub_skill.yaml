@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: One of the 16 skills under the four dimensions, four per dimension (for example, Check the facts under Evaluate AI). Course fit in the Course QA catalogue is scored per sub-skill.
+entity_id: 0YPvNbuKFbChmOCWR89YI
+term: Sub-skill
+serdes/meta:
+- model: Glossary

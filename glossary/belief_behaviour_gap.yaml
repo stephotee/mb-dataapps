@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: The gap between how fluent people believe they are and what their behaviour supports; people tend to rate themselves higher than the evidence justifies. Column belief_behaviour_gap counts the dimensions (0–4) where a taker's self-belief is more than half a point above their measured behaviour, on a 0–10 scale.
+entity_id: x63b-M2vzpUdVhMK_gKeo
+term: Belief–behaviour gap
+serdes/meta:
+- model: Glossary

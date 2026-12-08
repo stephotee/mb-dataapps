@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: A row written by the live sites (env = production). The staging sites share the same database and tag their rows env = staging. Every table has a Production rows segment.
+entity_id: Yg2z1MUFbNfL7s_WPi-Xq
+term: Production row
+serdes/meta:
+- model: Glossary

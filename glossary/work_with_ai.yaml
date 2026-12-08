@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The second of the four dimensions, while the person is working with AI: can they calibrate how much to delegate, not just whether to? Scored 0–100 in work_with_ai_score. Internal construct name: DELEGATE.'
+entity_id: -gHIgUeWmSK86ZGg5hx0u
+term: Work With AI
+serdes/meta:
+- model: Glossary

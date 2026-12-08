@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'A Job AQ link that carries an organisation''s code, for example for a workshop cohort. Takes through it are attributed to the organisation: org_id in Job AQ results, and event_data.org on every event of the session. Takes without one are public takes.'
+entity_id: 1gSyDHTP6LjO4GH1Vidrr
+term: Per-organisation link
+serdes/meta:
+- model: Glossary

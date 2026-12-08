@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'A course in the Course QA catalogue with full calibrated scores: dimension weights 0–1 (strong from 0.10, moderate from 0.05) built from sub-dimension strengths, where strength is coverage × teaching depth. Use the Calibrated courses segment to select them. The other courses carry only a scout estimate and an AI-read fit.'
+entity_id: J7OWDLEiKoS8XHSOyoTlG
+term: Calibrated course
+serdes/meta:
+- model: Glossary

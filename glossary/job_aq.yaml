@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: TalentQuill's assessment of a person's AI fluency, and the score it produces (AQ stands for AI Quotient). On its own, Job AQ means the free assessment, including takes through per-organisation links. Always two words. Its data is in Job AQ results, Assessment sessions, App events, and In-app feedback.
+entity_id: QOPEgVldrkT8RKqdUqNq8
+term: Job AQ
+serdes/meta:
+- model: Glossary

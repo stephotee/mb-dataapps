@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: An AI judge's 0–100 score for the prompt a taker writes in the Craft AI exercise. Not part of the Job AQ score. Column prompt_score, set only once the AI summary has been generated.
+entity_id: DZB4rN0vipttiXzq_TwEd
+term: Craft AI prompt score
+serdes/meta:
+- model: Glossary

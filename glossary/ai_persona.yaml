@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'How someone works with AI, as a result of the assessment. Four of them: Observer, Judge, Automator, Augmenter. Worked out from the Predict-step beliefs about delegating to AI and verifying its output. Column ai_archetype in Job AQ results, where the Judge persona is stored as strategist (its old name). Never call it an AI archetype.'
+entity_id: _jhG4_6ZwhG22mWkUkIB2
+term: AI persona
+serdes/meta:
+- model: Glossary

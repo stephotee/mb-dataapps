@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'A comparison point from aggregate Job AQ results, by role and level. Brand rule: don''t generalise about a job archetype below 50 results, or across all archetypes below 150. Any published figure must trace to brand_editorial/03-messaging/proof-and-claims.md.'
+entity_id: 6vIQ_KAzLfC-FEO5AOdFg
+term: Benchmark
+serdes/meta:
+- model: Glossary

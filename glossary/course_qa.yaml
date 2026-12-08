@@ -1,0 +1,6 @@
+creator_id: stephen@mozaikanalytics.com
+definition: 'The layer that turns a Job AQ result into recommended courses and learning resources, targeted at a person''s gaps. It recommends learning: it doesn''t rate or grade courses. Its course list is the Course QA catalogue table.'
+entity_id: 8Ijo0TLxp5fk4bLM5Lx4a
+term: Course QA
+serdes/meta:
+- model: Glossary
