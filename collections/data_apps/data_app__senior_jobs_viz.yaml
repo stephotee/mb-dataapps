@@ -1,0 +1,6 @@
+name: 'Data App: senior-jobs-viz'
+entity_id: Q-PWZdxk6sS5Gf0QSh9Wu
+slug: data_app__senior_jobs_viz
+namespace: data-apps
+serdes/meta:
+- model: Collection

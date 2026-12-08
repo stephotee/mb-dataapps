@@ -1,0 +1,11 @@
+allowed_hosts:
+- https://jobsviz.talentquill.ai
+collection: Q-PWZdxk6sS5Gf0QSh9Wu
+description: 96,213 senior LinkedIn job posts from October and November 2026, one moving particle each, showing what employers ask for on AI skills and qualifications.
+entity_id: 2C4S-KuZvoVVbTVIxxlva
+name: How employers are screening for AI in senior roles
+path: dist/index.js
+slug: senior-jobs-viz
+version: 1
+serdes/meta:
+- model: DataApp
